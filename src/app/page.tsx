@@ -11,7 +11,12 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Bell, Calendar, CloudSun, Sprout, LineChart, Handshake, BookOpen } from 'lucide-react';
-import { weatherData, deadlineReminders } from '@/lib/mock-data';
+import { deadlineReminders } from '@/lib/mock-data';
+import { getDashboardWeather } from '@/app/weather/actions';
+import type { GetWeatherForecastOutput } from '@/ai/flows/get-weather-forecast';
+import { getWeatherIcon } from '@/app/weather/utils';
+import { Skeleton } from '@/components/ui/skeleton';
+
 
 const quickLinks = [
     { href: '/disease-diagnosis', label: 'Diagnose Crop Disease', icon: Sprout },
@@ -22,8 +27,8 @@ const quickLinks = [
 
 export default function Dashboard() {
   const [greeting, setGreeting] = useState('Welcome back');
-  const todayWeather = weatherData.current;
-  const WeatherIcon = todayWeather.icon;
+  const [weather, setWeather] = useState<GetWeatherForecastOutput['weather']['current'] | null>(null);
+  const [weatherLoading, setWeatherLoading] = useState(true);
 
   useEffect(() => {
     const hour = new Date().getHours();
@@ -34,7 +39,19 @@ export default function Dashboard() {
     } else {
       setGreeting('Good evening');
     }
+
+    async function fetchWeather() {
+        setWeatherLoading(true);
+        const result = await getDashboardWeather('Delhi, India');
+        if (result.data) {
+            setWeather(result.data.weather.current);
+        }
+        setWeatherLoading(false);
+    }
+    fetchWeather();
   }, []);
+
+  const WeatherIcon = weather ? getWeatherIcon(weather.condition) : CloudSun;
 
   return (
     <div className="flex flex-col gap-8">
@@ -74,19 +91,31 @@ export default function Dashboard() {
         <div className="space-y-6">
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
-                    <CardTitle className="text-sm font-medium">Today's Weather</CardTitle>
+                    <CardTitle className="text-sm font-medium">Weather in Delhi</CardTitle>
                     <CloudSun className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="flex items-center gap-4">
-                        <WeatherIcon className="w-12 h-12 text-primary"/>
-                        <div>
-                            <div className="text-2xl font-bold">{todayWeather.temp}°C</div>
-                            <p className="text-xs text-muted-foreground">
-                            {todayWeather.condition}
-                            </p>
+                    {weatherLoading ? (
+                        <div className="flex items-center gap-4">
+                            <Skeleton className="w-12 h-12 rounded-full" />
+                            <div>
+                                <Skeleton className="h-8 w-16 mb-1" />
+                                <Skeleton className="h-4 w-24" />
+                            </div>
                         </div>
-                    </div>
+                    ) : weather ? (
+                        <div className="flex items-center gap-4">
+                            <WeatherIcon className="w-12 h-12 text-primary"/>
+                            <div>
+                                <div className="text-2xl font-bold">{weather.temp}°C</div>
+                                <p className="text-xs text-muted-foreground">
+                                {weather.condition}
+                                </p>
+                            </div>
+                        </div>
+                    ) : (
+                        <p className="text-xs text-muted-foreground">Could not load weather data.</p>
+                    )}
                 </CardContent>
             </Card>
 

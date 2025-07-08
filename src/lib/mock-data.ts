@@ -1,22 +1,6 @@
 import { Sun, Cloud, CloudRain, CloudSun, BookOpen, Mic, PlayCircle } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
-export const weatherData = {
-  current: {
-    temp: 28,
-    condition: 'Sunny with light clouds',
-    icon: CloudSun,
-    remedy: 'Good day for planting. Ensure consistent watering for young saplings.'
-  },
-  forecast: [
-    { day: 'Tue', temp: 30, icon: Sun },
-    { day: 'Wed', temp: 29, icon: CloudSun },
-    { day: 'Thu', temp: 25, icon: CloudRain },
-    { day: 'Fri', temp: 27, icon: Cloud },
-    { day: 'Sat', temp: 31, icon: Sun },
-  ],
-};
-
 export const deadlineReminders = [
   { title: 'Pradhan Mantri Fasal Bima Yojana (PMFBY)', date: 'July 31, 2024' },
   { title: 'Kisan Credit Card (KCC) renewal', date: 'August 15, 2024' },
