@@ -29,6 +29,8 @@ export default function Dashboard() {
   const [greeting, setGreeting] = useState('Welcome back');
   const [weather, setWeather] = useState<GetWeatherForecastOutput['weather']['current'] | null>(null);
   const [weatherLoading, setWeatherLoading] = useState(true);
+  const [location, setLocation] = useState('Delhi');
+  const [weatherError, setWeatherError] = useState<string | null>(null);
 
   useEffect(() => {
     const hour = new Date().getHours();
@@ -40,15 +42,39 @@ export default function Dashboard() {
       setGreeting('Good evening');
     }
 
-    async function fetchWeather() {
+    const fetchWeatherForLocation = async (loc: string) => {
         setWeatherLoading(true);
-        const result = await getDashboardWeather('Delhi, India');
+        setWeatherError(null);
+        setWeather(null);
+        const result = await getDashboardWeather(loc);
         if (result.data) {
             setWeather(result.data.weather.current);
+        } else {
+            setWeatherError(result.error || 'Could not load weather data.');
         }
         setWeatherLoading(false);
+    };
+
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                // In a real app, you would use reverse geocoding.
+                // For this demo, we'll just use a placeholder.
+                const userLocation = "Your Location";
+                setLocation(userLocation);
+                fetchWeatherForLocation(userLocation);
+            },
+            () => {
+                // User denied permission or an error occurred
+                setLocation('Delhi');
+                fetchWeatherForLocation('Delhi');
+            }
+        );
+    } else {
+        // Geolocation not supported
+        setLocation('Delhi');
+        fetchWeatherForLocation('Delhi');
     }
-    fetchWeather();
   }, []);
 
   const WeatherIcon = weather ? getWeatherIcon(weather.condition) : CloudSun;
@@ -91,7 +117,7 @@ export default function Dashboard() {
         <div className="space-y-6">
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
-                    <CardTitle className="text-sm font-medium">Weather in Delhi</CardTitle>
+                    <CardTitle className="text-sm font-medium">Weather in {location}</CardTitle>
                     <CloudSun className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
@@ -114,7 +140,7 @@ export default function Dashboard() {
                             </div>
                         </div>
                     ) : (
-                        <p className="text-xs text-muted-foreground">Could not load weather data.</p>
+                        <p className="text-xs text-muted-foreground">{weatherError || 'Could not load weather data.'}</p>
                     )}
                 </CardContent>
             </Card>

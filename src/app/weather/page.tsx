@@ -1,13 +1,13 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { AlertTriangle, CloudSun, Loader2, Search, Sparkles } from 'lucide-react';
+import { AlertTriangle, CloudSun, Loader2, Search, Sparkles, MapPin } from 'lucide-react';
 import { handleGetWeather } from './actions';
 import type { GetWeatherForecastOutput } from '@/ai/flows/get-weather-forecast';
 import { getWeatherIcon } from './utils';
@@ -19,6 +19,26 @@ const initialState: {
 
 export default function WeatherPage() {
   const [state, formAction, isPending] = useActionState(handleGetWeather, initialState);
+  const [locationInput, setLocationInput] = useState('');
+
+  const handleUseMyLocation = () => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          // In a real app, you would use reverse geocoding.
+          // For this demo, we'll just use a placeholder.
+          setLocationInput('Your Location');
+        },
+        (error) => {
+          console.error("Error getting location", error);
+          alert("Could not get your location. Please enter it manually.");
+        }
+      );
+    } else {
+      alert("Geolocation is not supported by your browser.");
+    }
+  };
+
   const current = state?.data?.weather.current;
   const forecast = state?.data?.weather.forecast;
   const remedy = state?.data?.remedy;
@@ -41,10 +61,24 @@ export default function WeatherPage() {
           </CardHeader>
           <CardContent>
             <Label htmlFor="location">Location</Label>
-            <Input id="location" name="location" placeholder="e.g., 'Pune, Maharashtra'" required />
+            <div className="flex flex-col sm:flex-row gap-2">
+                <Input 
+                  id="location" 
+                  name="location" 
+                  placeholder="e.g., 'Pune, Maharashtra'" 
+                  required 
+                  value={locationInput}
+                  onChange={(e) => setLocationInput(e.target.value)}
+                  className="flex-grow"
+                />
+                <Button type="button" variant="outline" onClick={handleUseMyLocation} className="shrink-0">
+                    <MapPin className="mr-2 h-4 w-4" />
+                    Use my location
+                </Button>
+            </div>
           </CardContent>
           <CardFooter>
-            <Button type="submit" disabled={isPending}>
+            <Button type="submit" disabled={isPending || !locationInput}>
               {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Search className="mr-2 h-4 w-4" />}
               Get Weather
             </Button>
