@@ -1,16 +1,48 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { learningModules, type LearningModule } from '@/lib/mock-data';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { PlayCircle } from 'lucide-react';
+import { PlayCircle, Loader2, AlertCircle } from 'lucide-react';
+import { handleGenerateAudio } from './actions';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function LearningPage() {
   const [selectedModule, setSelectedModule] = useState<LearningModule | null>(null);
+  const [audioSrc, setAudioSrc] = useState<string | null>(null);
+  const [isGeneratingAudio, setIsGeneratingAudio] = useState(false);
+  const [audioError, setAudioError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (selectedModule && selectedModule.type === 'Audio') {
+      const generateAudio = async () => {
+        setIsGeneratingAudio(true);
+        setAudioSrc(null);
+        setAudioError(null);
+        const result = await handleGenerateAudio(selectedModule.description);
+        if (result.data) {
+          setAudioSrc(result.data.audioDataUri);
+        } else {
+          setAudioError(result.error || 'Failed to generate audio.');
+        }
+        setIsGeneratingAudio(false);
+      };
+      generateAudio();
+    }
+  }, [selectedModule]);
+
+  const handleDialogChange = (open: boolean) => {
+    if (!open) {
+      setSelectedModule(null);
+      setAudioSrc(null);
+      setIsGeneratingAudio(false);
+      setAudioError(null);
+    }
+  };
 
   return (
     <div className="flex flex-col gap-8">
@@ -61,7 +93,7 @@ export default function LearningPage() {
       </div>
 
       {selectedModule && (
-        <Dialog open={!!selectedModule} onOpenChange={(open) => !open && setSelectedModule(null)}>
+        <Dialog open={!!selectedModule} onOpenChange={handleDialogChange}>
           <DialogContent className="max-w-3xl">
             <DialogHeader>
               <DialogTitle>{selectedModule.title}</DialogTitle>
@@ -77,13 +109,28 @@ export default function LearningPage() {
                 </div>
               )}
               {selectedModule.type === 'Audio' && (
-                <div className="p-4 bg-secondary rounded-md">
-                    <audio controls className="w-full">
-                        {/* In a real app, you would have a source here */}
-                        <source src="" type="audio/mpeg" />
-                        Your browser does not support the audio element.
-                    </audio>
-                    <p className="text-xs text-muted-foreground mt-2">Note: This is a placeholder audio track.</p>
+                <div className="p-4 bg-secondary rounded-md min-h-[100px] flex items-center justify-center">
+                  {isGeneratingAudio && (
+                      <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                          <Loader2 className="h-8 w-8 animate-spin" />
+                          <p>Generating narration...</p>
+                      </div>
+                  )}
+                  {audioError && (
+                      <Alert variant="destructive" className="w-full">
+                          <AlertCircle className="h-4 w-4" />
+                          <AlertTitle>Error</AlertTitle>
+                          <AlertDescription>
+                              {audioError}
+                          </AlertDescription>
+                      </Alert>
+                  )}
+                  {audioSrc && !isGeneratingAudio && (
+                      <audio controls autoPlay className="w-full">
+                          <source src={audioSrc} type="audio/wav" />
+                          Your browser does not support the audio element.
+                      </audio>
+                  )}
                 </div>
               )}
               {selectedModule.type === 'Infographic' && (
