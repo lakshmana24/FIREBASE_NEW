@@ -110,8 +110,12 @@ const getWeatherForecastFlow = ai.defineFlow(
     outputSchema: GetWeatherForecastOutputSchema,
   },
   async ({location}) => {
+    // The LLM gets confused by the literal string "Your Location".
+    // If we get this, we'll use a concrete default so the tool can function.
+    const queryLocation = location.toLowerCase().includes('your location') ? 'Delhi' : location;
+
     const {output} = await ai.generate({
-      prompt: `Get the weather for ${location} and provide a short, helpful remedy for a farmer based on the current conditions.`,
+      prompt: `Get the weather for ${queryLocation} and provide a short, helpful remedy for a farmer based on the current conditions.`,
       model: 'googleai/gemini-2.0-flash',
       tools: [getWeather],
       output: {
