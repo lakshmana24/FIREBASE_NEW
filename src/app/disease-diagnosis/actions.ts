@@ -13,9 +13,6 @@ export async function handleDiagnoseCrop(
   if (!imageFile || imageFile.size === 0) {
     return { error: 'Please upload an image of the crop.' };
   }
-  if (!description) {
-    return { error: 'Please provide a description.' };
-  }
 
   try {
     const buffer = await imageFile.arrayBuffer();
@@ -25,7 +22,7 @@ export async function handleDiagnoseCrop(
 
     const result = await diagnoseCropDisease({
       photoDataUri: photoDataUri,
-      cropDescription: description,
+      cropDescription: description || '', // Pass empty string if null
     });
     
     return { data: result };

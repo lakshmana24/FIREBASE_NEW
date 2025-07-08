@@ -67,12 +67,11 @@ export default function DiseaseDiagnosisPage() {
                   </div>
                 )}
                 <div>
-                  <Label htmlFor="description">Description</Label>
+                  <Label htmlFor="description">Description (Optional)</Label>
                   <Textarea
                     id="description"
                     name="description"
                     placeholder="e.g., 'My tomato plant leaves have yellow spots and are wilting.'"
-                    required
                   />
                 </div>
               </div>

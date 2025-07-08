@@ -17,7 +17,7 @@ const DiagnoseCropDiseaseInputSchema = z.object({
     .describe(
       "A photo of a crop, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
-  cropDescription: z.string().describe('The description of the crop.'),
+  cropDescription: z.string().describe('An optional description of the crop. Can be empty.'),
 });
 export type DiagnoseCropDiseaseInput = z.infer<typeof DiagnoseCropDiseaseInputSchema>;
 
@@ -47,7 +47,7 @@ const prompt = ai.definePrompt({
 
 You will use this information to diagnose the crop, and any issues it has. You will make a determination as to whether the crop is healthy or not, and what is wrong with it, and set the isHealthy output field appropriately. Provide a list of suggested treatments.
 
-Use the following as the primary source of information about the crop.
+Use the following as the primary source of information about the crop. The photo is the most important piece of information. The description is optional context and may be empty.
 
 Description: {{{cropDescription}}}
 Photo: {{media url=photoDataUri}}`,
