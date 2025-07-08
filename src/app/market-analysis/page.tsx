@@ -25,7 +25,7 @@ type Crop = keyof typeof mockMarketData;
 
 const chartConfig = {
   price: {
-    label: "Price (₹)",
+    label: "Price (Rupees)",
     color: "hsl(var(--primary))",
   },
 } satisfies ChartConfig
@@ -121,9 +121,9 @@ export default function MarketAnalysisPage() {
                   value={threshold}
                   onChange={(e) => setThreshold(e.target.value)}
                   disabled={!selectedCrop}
-                  className="pl-7"
+                  className="pl-8"
                 />
-                <span className="absolute left-2.5 top-2.5 text-sm text-muted-foreground">₹</span>
+                <span className="absolute left-2.5 top-2.5 text-sm text-muted-foreground">Rs.</span>
               </div>
             </CardContent>
             <CardFooter>
@@ -164,7 +164,7 @@ export default function MarketAnalysisPage() {
                   <Target className="h-4 w-4 text-primary" />
                   <AlertTitle>Price Alert Triggered!</AlertTitle>
                   <AlertDescription>
-                    {selectedCrop} has reached your target price of ₹{threshold}.
+                    {selectedCrop} has reached your target price of Rupees {threshold}.
                   </AlertDescription>
                 </Alert>
               )}

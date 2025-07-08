@@ -45,7 +45,7 @@ export default function SchemesPage() {
                 <Textarea
                   id="profile"
                   name="profile"
-                  placeholder="Describe your farm. e.g., 'I have a 5-acre farm, primarily growing grapes and onions. My annual income is around ₹3,00,000. I am looking for subsidies on irrigation equipment.'"
+                  placeholder="Describe your farm. e.g., 'I have a 5-acre farm, primarily growing grapes and onions. My annual income is around 3,00,000 Rupees. I am looking for subsidies on irrigation equipment.'"
                   required
                   rows={6}
                 />
