@@ -1,7 +1,6 @@
 'use client';
 
-import { useState } from 'react';
-import { useFormState } from 'react-dom';
+import { useState, useActionState } from 'react';
 import { handleAnalyzeTrends } from './actions';
 import type { SummarizeMarketTrendsOutput } from '@/ai/flows/summarize-market-trends';
 import { mockMarketData } from '@/lib/mock-data';
@@ -38,7 +37,7 @@ const initialState: {
 } | null = null;
 
 export default function MarketAnalysisPage() {
-  const [state, formAction] = useFormState(handleAnalyzeTrends, initialState);
+  const [state, formAction] = useActionState(handleAnalyzeTrends, initialState);
   const [selectedCrop, setSelectedCrop] = useState<Crop | null>(null);
   const [threshold, setThreshold] = useState('');
   const [alertActive, setAlertActive] = useState(false);

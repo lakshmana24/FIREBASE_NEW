@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useActionState } from 'react';
 import Image from 'next/image';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
 import { handleDiagnoseCrop } from './actions';
 import type { DiagnoseCropDiseaseOutput } from '@/ai/flows/diagnose-crop-disease';
 
@@ -30,7 +30,7 @@ function SubmitButton() {
 }
 
 export default function DiseaseDiagnosisPage() {
-  const [state, formAction] = useFormState(handleDiagnoseCrop, initialState);
+  const [state, formAction] = useActionState(handleDiagnoseCrop, initialState);
   const [preview, setPreview] = useState<string | null>(null);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState } from 'react-dom';
+import { useActionState } from 'react';
 import { handleFindSchemes } from './actions';
 import type { RecommendAgriculturalSchemesOutput } from '@/ai/flows/recommend-agricultural-schemes';
 
@@ -19,7 +19,7 @@ const initialState: {
 } | null = null;
 
 export default function SchemesPage() {
-  const [state, formAction] = useFormState(handleFindSchemes, initialState);
+  const [state, formAction] = useActionState(handleFindSchemes, initialState);
 
   return (
     <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
