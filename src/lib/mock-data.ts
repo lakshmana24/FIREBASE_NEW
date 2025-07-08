@@ -1,10 +1,13 @@
 import { Sun, Cloud, CloudRain, CloudSun, BookOpen, Mic, PlayCircle } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { subDays, format, addMonths, endOfMonth, setDate } from 'date-fns';
+
+const today = new Date();
 
 export const deadlineReminders = [
-  { title: 'Pradhan Mantri Fasal Bima Yojana (PMFBY)', date: 'July 31, 2024' },
-  { title: 'Kisan Credit Card (KCC) renewal', date: 'August 15, 2024' },
-  { title: 'Soil Health Card Scheme application', date: 'September 1, 2024' },
+  { title: 'Pradhan Mantri Fasal Bima Yojana (PMFBY)', date: format(endOfMonth(today), 'MMMM d, yyyy') },
+  { title: 'Kisan Credit Card (KCC) renewal', date: format(setDate(addMonths(today, 1), 15), 'MMMM d, yyyy') },
+  { title: 'Soil Health Card Scheme application', date: format(setDate(addMonths(today, 2), 1), 'MMMM d, yyyy') },
 ];
 
 export type LearningModule = {
@@ -67,42 +70,29 @@ export const learningModules: LearningModule[] = [
   },
 ];
 
+const generatePriceData = (prices: number[]) => {
+  return prices.map((price, i) => ({
+    date: format(subDays(today, prices.length - 1 - i), 'yyyy-MM-dd'),
+    price,
+  }));
+};
+
+const tomatoPrices = [50, 52, 51, 55, 58, 57, 60];
+const wheatPrices = [2200, 2210, 2205, 2225, 2230, 2220, 2240];
+const onionPrices = [30, 35, 32, 40, 45, 42, 48];
+
 export const mockMarketData = {
     tomato: {
-        prices: [
-            { date: '2024-07-01', price: 50 },
-            { date: '2024-07-02', price: 52 },
-            { date: '2024-07-03', price: 51 },
-            { date: '2024-07-04', price: 55 },
-            { date: '2024-07-05', price: 58 },
-            { date: '2024-07-06', price: 57 },
-            { date: '2024-07-07', price: 60 },
-        ],
-        stringified: "Recent prices for tomatoes (per kg): Day 1: 50 Rupees, Day 2: 52 Rupees, Day 3: 51 Rupees, Day 4: 55 Rupees, Day 5: 58 Rupees, Day 6: 57 Rupees, Day 7: 60 Rupees. There's a noticeable upward trend in prices over the last week, indicating strong demand or potential supply shortages. The current market is favorable for sellers."
+        prices: generatePriceData(tomatoPrices),
+        stringified: `Recent prices for tomatoes (per kg) over the last 7 days show an upward trend, starting at ${tomatoPrices[0]} and ending at ${tomatoPrices[6]} Rupees. This indicates strong demand or potential supply shortages, making the current market favorable for sellers.`
     },
     wheat: {
-        prices: [
-            { date: '2024-07-01', price: 2200 },
-            { date: '2024-07-02', price: 2210 },
-            { date: '2024-07-03', price: 2205 },
-            { date: '2024-07-04', price: 2225 },
-            { date: '2024-07-05', price: 2230 },
-            { date: '2024-07-06', price: 2220 },
-            { date: '2024-07-07', price: 2240 },
-        ],
-        stringified: "Recent prices for wheat (per quintal): Day 1: 2200 Rupees, Day 2: 2210 Rupees, Day 3: 2205 Rupees, Day 4: 2225 Rupees, Day 5: 2230 Rupees, Day 6: 2220 Rupees, Day 7: 2240 Rupees. The price of wheat is showing slow but steady growth. Government procurement policies might be influencing this stability. The market is stable."
+        prices: generatePriceData(wheatPrices),
+        stringified: `Recent prices for wheat (per quintal) over the last 7 days show slow but steady growth, from ${wheatPrices[0]} to ${wheatPrices[6]} Rupees. Government procurement policies might be influencing this stability. The market is stable.`
     },
     onion: {
-        prices: [
-            { date: '2024-07-01', price: 30 },
-            { date: '2024-07-02', price: 35 },
-            { date: '2024-07-03', price: 32 },
-            { date: '2024-07-04', price: 40 },
-            { date: '2024-07-05', price: 45 },
-            { date: '2024-07-06', price: 42 },
-            { date: '2024-07-07', price: 48 },
-        ],
-        stringified: "Recent prices for onions (per kg): Day 1: 30 Rupees, Day 2: 35 Rupees, Day 3: 32 Rupees, Day 4: 40 Rupees, Day 5: 45 Rupees, Day 6: 42 Rupees, Day 7: 48 Rupees. Onion prices are volatile but trending upwards significantly. Seasonal demand and storage levels are likely key factors. High potential for profit for farmers holding stock."
+        prices: generatePriceData(onionPrices),
+        stringified: `Recent prices for onions (per kg) over the last 7 days are volatile but trending upwards significantly, moving from ${onionPrices[0]} to ${onionPrices[6]} Rupees. Seasonal demand and storage levels are likely key factors. High potential for profit for farmers holding stock.`
     }
 };
 
