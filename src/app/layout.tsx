@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { SidebarProvider, SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
 import { MainSidebar } from '@/components/main-sidebar';
+import { Chatbot } from '@/components/chatbot';
 
 export const metadata: Metadata = {
   title: 'Kisan - Your Farming Companion',
@@ -39,6 +40,7 @@ export default function RootLayout({
             </div>
           </div>
           <Toaster />
+          <Chatbot />
         </SidebarProvider>
       </body>
     </html>

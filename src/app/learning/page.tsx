@@ -1,9 +1,17 @@
+'use client';
+
+import { useState } from 'react';
 import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
-import { learningModules } from '@/lib/mock-data';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { learningModules, type LearningModule } from '@/lib/mock-data';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { PlayCircle } from 'lucide-react';
 
 export default function LearningPage() {
+  const [selectedModule, setSelectedModule] = useState<LearningModule | null>(null);
+
   return (
     <div className="flex flex-col gap-8">
       <div>
@@ -39,14 +47,54 @@ export default function LearningPage() {
                 <CardDescription>{module.description}</CardDescription>
               </CardContent>
               <CardFooter>
-                 <button className="text-sm font-semibold text-primary hover:underline">
+                 <Button
+                    variant="link"
+                    className="p-0 text-sm font-semibold text-primary hover:underline"
+                    onClick={() => setSelectedModule(module)}
+                  >
                     {module.type === 'Video' ? 'Watch Now' : module.type === 'Audio' ? 'Listen Now' : 'Read More'}
-                 </button>
+                 </Button>
               </CardFooter>
             </Card>
           );
         })}
       </div>
+
+      {selectedModule && (
+        <Dialog open={!!selectedModule} onOpenChange={(open) => !open && setSelectedModule(null)}>
+          <DialogContent className="max-w-3xl">
+            <DialogHeader>
+              <DialogTitle>{selectedModule.title}</DialogTitle>
+              <DialogDescription>{selectedModule.description}</DialogDescription>
+            </DialogHeader>
+            <div className="mt-4">
+              {selectedModule.type === 'Video' && (
+                <div className="relative aspect-video w-full bg-slate-200 rounded-md overflow-hidden">
+                    <Image src="https://placehold.co/1280x720.png" alt="Video placeholder" layout="fill" objectFit="cover" data-ai-hint="farming video" />
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/40">
+                        <PlayCircle className="h-20 w-20 text-white/70" />
+                    </div>
+                </div>
+              )}
+              {selectedModule.type === 'Audio' && (
+                <div className="p-4 bg-secondary rounded-md">
+                    <audio controls className="w-full">
+                        {/* In a real app, you would have a source here */}
+                        <source src="" type="audio/mpeg" />
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p className="text-xs text-muted-foreground mt-2">Note: This is a placeholder audio track.</p>
+                </div>
+              )}
+              {selectedModule.type === 'Infographic' && (
+                <div className="relative w-full min-h-[600px] rounded-md overflow-hidden border">
+                    <Image src={selectedModule.image} alt={selectedModule.title} layout="fill" objectFit="contain" className="p-4"/>
+                </div>
+              )}
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
   );
 }

@@ -1,3 +1,6 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
   Card,
@@ -18,14 +21,26 @@ const quickLinks = [
 ]
 
 export default function Dashboard() {
+  const [greeting, setGreeting] = useState('Welcome back');
   const todayWeather = weatherData.current;
   const WeatherIcon = todayWeather.icon;
+
+  useEffect(() => {
+    const hour = new Date().getHours();
+    if (hour < 12) {
+      setGreeting('Good morning');
+    } else if (hour < 18) {
+      setGreeting('Good afternoon');
+    } else {
+      setGreeting('Good evening');
+    }
+  }, []);
 
   return (
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="text-3xl font-bold font-headline tracking-tight">
-          Welcome back, Farmer!
+          {greeting}, Farmer!
         </h1>
         <p className="text-muted-foreground">
           Here's your farm's overview for today.

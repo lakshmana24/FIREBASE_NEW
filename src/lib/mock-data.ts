@@ -23,14 +23,16 @@ export const deadlineReminders = [
   { title: 'Soil Health Card Scheme application', date: 'September 1, 2024' },
 ];
 
-export const learningModules: {
+export type LearningModule = {
     title: string;
     description: string;
     type: 'Video' | 'Audio' | 'Infographic';
     icon: LucideIcon;
     image: string;
     aiHint: string;
-}[] = [
+};
+
+export const learningModules: LearningModule[] = [
   {
     title: 'Modern Drip Irrigation Techniques',
     description: 'Learn how to save water and increase yield with efficient irrigation.',
