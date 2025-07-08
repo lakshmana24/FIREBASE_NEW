@@ -21,6 +21,7 @@ import {
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Badge } from './ui/badge';
+import { ModeToggle } from './mode-toggle';
 
 const menuItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -62,6 +63,9 @@ export function MainSidebar() {
           ))}
         </SidebarMenu>
       </SidebarContent>
+      <div className="flex justify-center p-2 group-data-[collapsible=icon]:justify-center">
+        <ModeToggle />
+      </div>
       <SidebarFooter>
         <div className="flex items-center gap-3">
           <Avatar className="h-9 w-9">
