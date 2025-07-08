@@ -67,6 +67,9 @@ const recommendAgriculturalSchemesFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
-    return output!;
+    if (!output) {
+      throw new Error('The AI model failed to return valid recommendations. Please try again.');
+    }
+    return output;
   }
 );

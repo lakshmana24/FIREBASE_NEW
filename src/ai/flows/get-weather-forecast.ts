@@ -119,6 +119,12 @@ const getWeatherForecastFlow = ai.defineFlow(
       },
     });
 
-    return output!;
+    if (!output) {
+      throw new Error(
+        'The AI model failed to return a valid weather forecast. Please try again.'
+      );
+    }
+
+    return output;
   }
 );

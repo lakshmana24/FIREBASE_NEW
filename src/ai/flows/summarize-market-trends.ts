@@ -48,6 +48,9 @@ const summarizeMarketTrendsFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
-    return output!;
+    if (!output) {
+      throw new Error('The AI model failed to return a valid market summary. Please try again.');
+    }
+    return output;
   }
 );
