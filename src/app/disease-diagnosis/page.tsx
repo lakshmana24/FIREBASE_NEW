@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Loader2, AlertTriangle, Sparkles, ShieldCheck, ListChecks, Stethoscope, Volume2 } from 'lucide-react';
+import { Loader2, AlertTriangle, Sparkles, ShieldCheck, ListChecks, Stethoscope } from 'lucide-react';
 
 const initialState: {
   data?: DiagnoseCropDiseaseOutput;
@@ -145,18 +145,6 @@ export default function DiseaseDiagnosisPage() {
                                 )}
                             </ul>
                         </div>
-                        {state.data.diagnosisAudioUri && (
-                            <div className="pt-4">
-                                <h4 className="font-semibold mb-2 flex items-center gap-2">
-                                    <Volume2 className="h-5 w-5" />
-                                    Audio Summary
-                                </h4>
-                                <audio controls className="w-full">
-                                    <source src={state.data.diagnosisAudioUri} type="audio/wav" />
-                                    Your browser does not support the audio element.
-                                </audio>
-                            </div>
-                        )}
                     </CardContent>
                 </Card>
               </CardContent>
