@@ -2,7 +2,8 @@ import { Sun, Cloud, CloudRain, CloudSun, BookOpen, Mic, PlayCircle } from "luci
 import type { LucideIcon } from "lucide-react";
 import { subDays, format, addMonths, endOfMonth, setDate } from 'date-fns';
 
-const today = new Date();
+// Use a fixed date to prevent hydration errors between server and client rendering.
+const today = new Date('2024-07-15T12:00:00Z');
 
 export const deadlineReminders = [
   { title: 'Pradhan Mantri Fasal Bima Yojana (PMFBY)', date: format(endOfMonth(today), 'MMMM d, yyyy') },
