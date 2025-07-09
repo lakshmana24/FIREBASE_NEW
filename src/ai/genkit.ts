@@ -16,5 +16,5 @@ if (apiKeys.length === 0) {
 
 export const ai = genkit({
   plugins: apiKeys.length > 0 ? [googleAI({apiKey: apiKeys})] : [],
-  model: 'googleai/gemini-2.0-flash',
+  model: 'googleai/gemini-1.5-flash-latest',
 });
