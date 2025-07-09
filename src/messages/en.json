@@ -1,0 +1,34 @@
+{
+  "Sidebar": {
+    "dashboard": "Dashboard",
+    "diseaseDiagnosis": "Disease Diagnosis",
+    "marketAnalysis": "Market Analysis",
+    "schemeNavigator": "Scheme Navigator",
+    "weatherAlerts": "Weather Alerts",
+    "learningModules": "Learning Modules",
+    "viewProfile": "View Profile"
+  },
+  "LanguageSwitcher": {
+    "label": "Language",
+    "en": "English",
+    "ta": "Tamil",
+    "kn": "Kannada"
+  },
+  "Dashboard": {
+    "title": "{greeting}, Farmer!",
+    "description": "Here's your farm's overview for today.",
+    "greetingMorning": "Good morning",
+    "greetingAfternoon": "Good afternoon",
+    "greetingEvening": "Good evening",
+    "quickActions": "Quick Actions",
+    "weatherIn": "Weather in {location}",
+    "deadlineReminders": "Deadline Reminders",
+    "deadlineDescription": "Don't miss these important dates."
+  },
+  "Chatbot": {
+    "title": "Kisan Dost",
+    "initialMessage": "Hello! I am Kisan Dost, your AI farming assistant. How can I help you today?",
+    "placeholder": "Ask a question...",
+    "error": "Sorry, something went wrong. Please try again."
+  }
+}

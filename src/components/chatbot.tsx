@@ -10,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { MessageSquare, Send, Loader2, Bot, User, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback } from './ui/avatar';
+import { useTranslations } from 'next-intl';
 
 
 type Message = {
@@ -18,9 +19,10 @@ type Message = {
 };
 
 export function Chatbot() {
+  const t = useTranslations('Chatbot');
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { role: 'model', content: 'Hello! I am Kisan Dost, your AI farming assistant. How can I help you today?' }
+    { role: 'model', content: t('initialMessage') }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -63,7 +65,7 @@ export function Chatbot() {
         const modelMessage: Message = { role: 'model', content: res.data.reply };
         setMessages(prev => [...prev, modelMessage]);
     } else {
-        const errorMessage: Message = { role: 'error', content: res.error || 'Sorry, something went wrong. Please try again.' };
+        const errorMessage: Message = { role: 'error', content: res.error || t('error') };
         setMessages(prev => [...prev, errorMessage]);
     }
   };
@@ -80,7 +82,7 @@ export function Chatbot() {
           <Card className="w-[350px] h-[500px] flex flex-col shadow-2xl">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg">
-                <Bot /> Kisan Dost
+                <Bot /> {t('title')}
               </CardTitle>
             </CardHeader>
             <CardContent className="flex-grow overflow-hidden p-0">
@@ -133,7 +135,7 @@ export function Chatbot() {
                 <Textarea
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask a question..."
+                  placeholder={t('placeholder')}
                   className="min-h-0 h-10 max-h-24 resize-none pr-12"
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && !e.shiftKey) {
