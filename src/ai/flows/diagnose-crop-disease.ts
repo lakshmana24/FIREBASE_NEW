@@ -1,5 +1,4 @@
 
-// diagnose-crop-disease.ts
 'use server';
 /**
  * @fileOverview A crop disease diagnosis AI agent.
@@ -41,18 +40,12 @@ export async function diagnoseCropDisease(input: DiagnoseCropDiseaseInput): Prom
   return diagnoseCropDiseaseFlow(input);
 }
 
-const diagnoseCropDiseaseFlow = ai.defineFlow(
-  {
-    name: 'diagnoseCropDiseaseFlow',
-    inputSchema: DiagnoseCropDiseaseInputSchema,
-    outputSchema: DiagnoseCropDiseaseOutputSchema,
-  },
-  async ({ photoDataUri, cropDescription }) => {
-    const { output } = await ai.generate({
-      model: 'googleai/gemini-1.5-flash-latest',
-      prompt: [
-        {
-          text: `You are a highly skilled plant pathologist and AI diagnostician. Your task is to analyze an image of a crop to identify the plant and diagnose any diseases.
+const diagnoseCropDiseasePrompt = ai.definePrompt({
+    name: 'diagnoseCropDiseasePrompt',
+    input: { schema: DiagnoseCropDiseaseInputSchema },
+    output: { schema: DiagnoseCropDiseaseOutputSchema },
+    model: 'googleai/gemini-pro-vision',
+    prompt: `You are a highly skilled plant pathologist and AI diagnostician. Your task is to analyze an image of a crop to identify the plant and diagnose any diseases.
 
 Follow these steps carefully:
 1.  **Identify the Crop:** First, identify the crop in the image. Provide its common name and your confidence level in this identification. If the image is not a plant, indicate that.
@@ -62,16 +55,21 @@ Follow these steps carefully:
 
 Use the following information. The photo is the most important evidence.
 
-Description: ${cropDescription || 'N/A'}
+Description: {{{cropDescription}}}
+Photo: {{media url=photoDataUri}}
 
 Provide your response in the required JSON format.`,
-        },
-        { media: { url: photoDataUri } },
-      ],
-      output: {
-        schema: DiagnoseCropDiseaseOutputSchema,
-      },
-    });
+});
+
+
+const diagnoseCropDiseaseFlow = ai.defineFlow(
+  {
+    name: 'diagnoseCropDiseaseFlow',
+    inputSchema: DiagnoseCropDiseaseInputSchema,
+    outputSchema: DiagnoseCropDiseaseOutputSchema,
+  },
+  async (input) => {
+    const { output } = await diagnoseCropDiseasePrompt(input);
 
     if (!output) {
       throw new Error(
