@@ -1,11 +1,11 @@
-import createMiddleware from 'next-intl/middleware';
+import { NextResponse } from 'next/server'
+import type { NextRequest } from 'next/server'
  
-export default createMiddleware({
-  locales: ['en', 'ta', 'kn'],
-  defaultLocale: 'en'
-});
+// This middleware is a no-op and can be removed if not needed for other purposes.
+export function middleware(request: NextRequest) {
+  return NextResponse.next()
+}
  
 export const config = {
-  // Skip all paths that should not be internationalized
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)']
+  matcher: [],
 };

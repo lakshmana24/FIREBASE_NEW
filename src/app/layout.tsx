@@ -1,7 +1,9 @@
-
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
+import { SidebarProvider, SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
+import { MainSidebar } from '@/components/main-sidebar';
+import { Chatbot } from '@/components/chatbot';
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
@@ -31,8 +33,22 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
-          <Toaster />
+          <SidebarProvider>
+            <div className="flex min-h-screen w-full bg-background">
+              <MainSidebar />
+              <div className="flex flex-col flex-1">
+                <header className="sticky top-0 z-10 flex h-[57px] items-center gap-2 border-b bg-background/80 px-4 backdrop-blur-sm md:hidden">
+                  <SidebarTrigger />
+                  <h1 className="text-xl font-semibold text-foreground">Kisan</h1>
+                </header>
+                <SidebarInset className="p-4 pt-0 md:p-8 md:pt-8">
+                  {children}
+                </SidebarInset>
+              </div>
+            </div>
+            <Toaster />
+            <Chatbot />
+          </SidebarProvider>
         </ThemeProvider>
       </body>
     </html>

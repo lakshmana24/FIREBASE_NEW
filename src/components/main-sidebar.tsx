@@ -21,22 +21,24 @@ import {
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { ModeToggle } from './mode-toggle';
-import { useTranslations } from 'next-intl';
-import { LanguageSwitcher } from './LanguageSwitcher';
 
 
 export function MainSidebar() {
   const pathname = usePathname();
-  const t = useTranslations('Sidebar');
 
   const menuItems = [
-    { href: '/', label: t('dashboard'), icon: LayoutDashboard },
-    { href: '/disease-diagnosis', label: t('diseaseDiagnosis'), icon: Sprout },
-    { href: '/market-analysis', label: t('marketAnalysis'), icon: LineChart },
-    { href: '/schemes', label: t('schemeNavigator'), icon: Handshake },
-    { href: '/weather', label: t('weatherAlerts'), icon: CloudSun },
-    { href: '/learning', label: t('learningModules'), icon: BookOpen },
+    { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+    { href: '/disease-diagnosis', label: 'Disease Diagnosis', icon: Sprout },
+    { href: '/market-analysis', label: 'Market Analysis', icon: LineChart },
+    { href: '/schemes', label: 'Scheme Navigator', icon: Handshake },
+    { href: '/weather', label: 'Weather Alerts', icon: CloudSun },
+    { href: '/learning', label: 'Learning Modules', icon: BookOpen },
   ];
+
+  const checkActivePath = (path: string) => {
+    if (path === '/') return pathname === path;
+    return pathname.startsWith(path);
+  }
 
   return (
     <Sidebar collapsible="icon">
@@ -54,7 +56,7 @@ export function MainSidebar() {
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton
                 asChild
-                isActive={pathname === item.href}
+                isActive={checkActivePath(item.href)}
                 tooltip={{ children: item.label, side: 'right' }}
               >
                 <Link href={item.href}>
@@ -67,9 +69,6 @@ export function MainSidebar() {
         </SidebarMenu>
       </SidebarContent>
       <div className="flex flex-col gap-4 p-2 group-data-[collapsible=icon]:p-1 group-data-[collapsible=icon]:justify-center">
-        <div className="group-data-[collapsible=icon]:hidden">
-          <LanguageSwitcher />
-        </div>
         <ModeToggle />
       </div>
       <SidebarFooter>
@@ -80,7 +79,7 @@ export function MainSidebar() {
           </Avatar>
           <div className="flex flex-col group-data-[collapsible=icon]:hidden duration-200 transition-opacity ease-linear">
             <span className="text-sm font-semibold text-foreground">Farmer Name</span>
-            <span className="text-xs text-muted-foreground">{t('viewProfile')}</span>
+            <span className="text-xs text-muted-foreground">View Profile</span>
           </div>
         </div>
       </SidebarFooter>
