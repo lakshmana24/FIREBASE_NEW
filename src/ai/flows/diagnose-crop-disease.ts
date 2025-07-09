@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview A crop disease diagnosis AI agent.
@@ -44,7 +43,7 @@ const diagnoseCropDiseasePrompt = ai.definePrompt({
     name: 'diagnoseCropDiseasePrompt',
     input: { schema: DiagnoseCropDiseaseInputSchema },
     output: { schema: DiagnoseCropDiseaseOutputSchema },
-    model: 'googleai/gemini-pro-vision',
+    model: 'googleai/gemini-1.5-flash-latest',
     prompt: `You are a highly skilled plant pathologist and AI diagnostician. Your task is to analyze an image of a crop to identify the plant and diagnose any diseases.
 
 Follow these steps carefully:
