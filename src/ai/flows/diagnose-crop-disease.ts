@@ -41,12 +41,18 @@ export async function diagnoseCropDisease(input: DiagnoseCropDiseaseInput): Prom
   return diagnoseCropDiseaseFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'diagnoseCropDiseasePrompt',
-  input: {schema: DiagnoseCropDiseaseInputSchema},
-  output: {schema: DiagnoseCropDiseaseOutputSchema},
-  model: 'googleai/gemini-pro-vision',
-  prompt: `You are a highly skilled plant pathologist and AI diagnostician. Your task is to analyze an image of a crop to identify the plant and diagnose any diseases.
+const diagnoseCropDiseaseFlow = ai.defineFlow(
+  {
+    name: 'diagnoseCropDiseaseFlow',
+    inputSchema: DiagnoseCropDiseaseInputSchema,
+    outputSchema: DiagnoseCropDiseaseOutputSchema,
+  },
+  async ({ photoDataUri, cropDescription }) => {
+    const { output } = await ai.generate({
+      model: 'googleai/gemini-pro-vision',
+      prompt: [
+        {
+          text: `You are a highly skilled plant pathologist and AI diagnostician. Your task is to analyze an image of a crop to identify the plant and diagnose any diseases.
 
 Follow these steps carefully:
 1.  **Identify the Crop:** First, identify the crop in the image. Provide its common name and your confidence level in this identification. If the image is not a plant, indicate that.
@@ -56,22 +62,21 @@ Follow these steps carefully:
 
 Use the following information. The photo is the most important evidence.
 
-Description: {{{cropDescription}}}
-Photo: {{media url=photoDataUri}}
+Description: ${cropDescription || 'N/A'}
 
 Provide your response in the required JSON format.`,
-});
+        },
+        { media: { url: photoDataUri } },
+      ],
+      output: {
+        schema: DiagnoseCropDiseaseOutputSchema,
+      },
+    });
 
-const diagnoseCropDiseaseFlow = ai.defineFlow(
-  {
-    name: 'diagnoseCropDiseaseFlow',
-    inputSchema: DiagnoseCropDiseaseInputSchema,
-    outputSchema: DiagnoseCropDiseaseOutputSchema,
-  },
-  async input => {
-    const {output} = await prompt(input);
     if (!output) {
-      throw new Error('The AI model failed to return a valid diagnosis. Please try again.');
+      throw new Error(
+        'The AI model failed to return a valid diagnosis. Please try again.'
+      );
     }
     return output;
   }
