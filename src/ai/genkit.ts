@@ -10,11 +10,11 @@ const apiKeys = [
 
 if (apiKeys.length === 0) {
   console.warn(
-    'No Google AI API keys found. Please set GOOGLE_GENAI_API_KEY_1 and/or GOOGLE_GENAI_API_KEY_2 in your .env file.'
+    'WARNING: No Google AI API keys found in .env file. AI features will not work until a key is provided. Please set GOOGLE_GENAI_API_KEY_1 and/or GOOGLE_GENAI_API_KEY_2.'
   );
 }
 
 export const ai = genkit({
-  plugins: [googleAI({apiKey: apiKeys.length > 0 ? apiKeys : undefined})],
+  plugins: apiKeys.length > 0 ? [googleAI({apiKey: apiKeys})] : [],
   model: 'googleai/gemini-2.0-flash',
 });
