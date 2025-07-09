@@ -27,12 +27,13 @@ const DiagnoseCropDiseaseOutputSchema = z.object({
   identification: z.object({
     isCrop: z.boolean().describe('Whether or not the input is a crop.'),
     commonName: z.string().describe('The name of the identified crop.'),
-    confidence: z.number().describe('The confidence level of the crop identification.'),
+    confidence: z.number().describe('The confidence level of the crop identification (from 0 to 1).'),
   }),
   diagnosis: z.object({
-    disease: z.string().describe('The identified disease of the crop, if any.'),
+    disease: z.string().describe('The identified disease of the crop. If healthy, this should be "None".'),
     isHealthy: z.boolean().describe('Whether or not the crop is healthy.'),
-    suggestedTreatments: z.array(z.string()).describe('Suggested treatments for the identified disease.'),
+    diagnosisConfidence: z.number().describe('The confidence level of the disease diagnosis (from 0 to 1). If healthy, this should be 1.'),
+    suggestedTreatments: z.array(z.string()).describe('A list of suggested treatments for the identified disease. If healthy, provide general care tips.'),
   }),
   diagnosisAudioUri: z.string().optional().describe('An audio narration of the diagnosis and treatments as a data URI.'),
 });
@@ -46,14 +47,20 @@ const prompt = ai.definePrompt({
   name: 'diagnoseCropDiseasePrompt',
   input: {schema: DiagnoseCropDiseaseInputSchema},
   output: {schema: DiagnoseCropDiseaseOutputSchema.omit({ diagnosisAudioUri: true })},
-  prompt: `You are an expert plant pathologist specializing in diagnosing crop diseases.
+  prompt: `You are a highly skilled plant pathologist and AI diagnostician. Your task is to analyze an image of a crop to identify the plant and diagnose any diseases.
 
-You will use this information to diagnose the crop, and any issues it has. You will make a determination as to whether the crop is healthy or not, and what is wrong with it, and set the isHealthy output field appropriately. Provide a list of suggested treatments.
+Follow these steps carefully:
+1.  **Identify the Crop:** First, identify the crop in the image. Provide its common name and your confidence level in this identification. If the image is not a plant, indicate that.
+2.  **Analyze Symptoms:** Based on the photo and any user-provided description, meticulously list the visible symptoms (e.g., leaf color, spots, wilting, pests).
+3.  **Diagnose the Issue:** Based on the symptoms, diagnose the specific disease or pest affecting the crop. If the crop appears healthy, state that clearly. Provide a confidence score for your diagnosis.
+4.  **Suggest Treatments:** Provide a clear, actionable list of suggested treatments. If the crop is healthy, provide general care and prevention tips.
 
-Use the following as the primary source of information about the crop. The photo is the most important piece of information. The description is optional context and may be empty.
+Use the following information. The photo is the most important evidence.
 
 Description: {{{cropDescription}}}
-Photo: {{media url=photoDataUri}}`,
+Photo: {{media url=photoDataUri}}
+
+Provide your response in the required JSON format.`,
 });
 
 async function toWav(
@@ -97,10 +104,11 @@ const diagnoseCropDiseaseFlow = ai.defineFlow(
 
     let narrationText = '';
     if (output.diagnosis.isHealthy) {
-        narrationText = `The crop, identified as ${output.identification.commonName}, appears to be healthy. No treatments are necessary.`;
+        const tips = output.diagnosis.suggestedTreatments.join('. ');
+        narrationText = `The crop, identified as ${output.identification.commonName}, appears to be healthy. Here are some general care tips: ${tips}`;
     } else {
         const treatments = output.diagnosis.suggestedTreatments.join('. ');
-        narrationText = `The identified disease for the ${output.identification.commonName} is ${output.diagnosis.disease}. Suggested treatments include: ${treatments}`;
+        narrationText = `The identified disease for the ${output.identification.commonName} is ${output.diagnosis.disease}. The confidence of this diagnosis is ${Math.round(output.diagnosis.diagnosisConfidence * 100)} percent. Suggested treatments include: ${treatments}`;
     }
     
     let diagnosisAudioUri: string | undefined = undefined;

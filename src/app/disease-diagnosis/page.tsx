@@ -130,15 +130,18 @@ export default function DiseaseDiagnosisPage() {
                             <span className="text-destructive font-semibold">Not Healthy</span>
                         }</p>
                         <p><strong>Identified Disease:</strong> {state.data.diagnosis.disease || 'None'}</p>
+                        {!state.data.diagnosis.isHealthy && (
+                             <p><strong>Diagnosis Confidence:</strong> {(state.data.diagnosis.diagnosisConfidence * 100).toFixed(2)}%</p>
+                        )}
                         <div>
-                            <h4 className="font-semibold mb-2">Suggested Treatments:</h4>
+                            <h4 className="font-semibold mb-2">{state.data.diagnosis.isHealthy ? 'General Care Tips:' : 'Suggested Treatments:'}</h4>
                             <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
                                 {state.data.diagnosis.suggestedTreatments.length > 0 ? (
                                     state.data.diagnosis.suggestedTreatments.map((treatment, index) => (
                                         <li key={index}>{treatment}</li>
                                     ))
                                 ) : (
-                                    <li>No specific treatments suggested.</li>
+                                    <li>No specific suggestions provided.</li>
                                 )}
                             </ul>
                         </div>
