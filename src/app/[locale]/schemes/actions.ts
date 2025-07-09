@@ -25,7 +25,12 @@ export async function handleFindSchemes(
     return { data: result };
   } catch (e) {
     console.error(e);
-    const errorMessage = e instanceof Error ? e.message : 'An unknown error occurred.';
-    return { error: `Failed to find schemes: ${errorMessage}` };
+    let errorMessage = e instanceof Error ? e.message : 'An unknown error occurred.';
+    if (errorMessage.includes('NOT_FOUND') || errorMessage.includes('Model not found')) {
+        errorMessage = 'Failed to find schemes: The AI model could not be accessed. Please ensure your GOOGLE_GENAI_API_KEY is configured correctly in the .env file and that the "Generative AI API" is enabled for your project in the Google Cloud Console.';
+    } else {
+        errorMessage = `Failed to find schemes: ${errorMessage}`;
+    }
+    return { error: errorMessage };
   }
 }
