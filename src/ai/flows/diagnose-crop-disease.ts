@@ -47,7 +47,7 @@ const prompt = ai.definePrompt({
   name: 'diagnoseCropDiseasePrompt',
   input: {schema: DiagnoseCropDiseaseInputSchema},
   output: {schema: DiagnoseCropDiseaseOutputSchema.omit({ diagnosisAudioUri: true })},
-  model: 'googleai/gemini-1.5-flash-latest',
+  model: 'googleai/gemini-pro-vision',
   prompt: `You are a highly skilled plant pathologist and AI diagnostician. Your task is to analyze an image of a crop to identify the plant and diagnose any diseases.
 
 Follow these steps carefully:
