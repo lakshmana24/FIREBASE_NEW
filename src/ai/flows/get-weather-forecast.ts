@@ -111,7 +111,7 @@ const getWeatherForecastFlow = ai.defineFlow(
 
     const {output} = await ai.generate({
       prompt: `Get the 5-day weather forecast for ${queryLocation} and provide a short, helpful remedy for a farmer based on the current conditions. Ensure the forecast response includes all 5 days provided by the tool.`,
-      model: 'googleai/gemini-1.5-flash-latest',
+      model: 'googleai/gemini-pro',
       tools: [getWeather],
       output: {
         schema: GetWeatherForecastOutputSchema,
