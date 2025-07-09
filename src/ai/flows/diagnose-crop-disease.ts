@@ -49,7 +49,7 @@ const diagnoseCropDiseaseFlow = ai.defineFlow(
   },
   async ({ photoDataUri, cropDescription }) => {
     const { output } = await ai.generate({
-      model: 'googleai/gemini-pro-vision',
+      model: 'googleai/gemini-1.5-flash-latest',
       prompt: [
         {
           text: `You are a highly skilled plant pathologist and AI diagnostician. Your task is to analyze an image of a crop to identify the plant and diagnose any diseases.
