@@ -3,18 +3,15 @@ import {googleAI} from '@genkit-ai/googleai';
 import {config} from 'dotenv';
 config();
 
-const apiKeys = [
-  process.env.GOOGLE_GENAI_API_KEY_1,
-  process.env.GOOGLE_GENAI_API_KEY_2,
-].filter((key): key is string => !!key);
+const apiKey = process.env.GOOGLE_GENAI_API_KEY;
 
-if (apiKeys.length === 0) {
+if (!apiKey) {
   console.warn(
-    'WARNING: No Google AI API keys found in .env file. AI features will not work until a key is provided. Please set GOOGLE_GENAI_API_KEY_1 and/or GOOGLE_GENAI_API_KEY_2.'
+    'WARNING: No Google AI API key found in .env file. AI features will not work until a key is provided. Please set GOOGLE_GENAI_API_KEY.'
   );
 }
 
 export const ai = genkit({
-  plugins: apiKeys.length > 0 ? [googleAI({apiKey: apiKeys})] : [],
+  plugins: apiKey ? [googleAI({apiKey})] : [],
   model: 'googleai/gemini-pro',
 });
