@@ -16,6 +16,7 @@ import { getDashboardWeather } from './weather/actions';
 import type { GetWeatherForecastOutput } from '@/ai/flows/get-weather-forecast';
 import { getWeatherIcon } from './weather/utils';
 import { Skeleton } from '@/components/ui/skeleton';
+import { menuItems } from '@/lib/menu-items';
 
 
 export default function Dashboard() {
@@ -25,12 +26,7 @@ export default function Dashboard() {
   const [location, setLocation] = useState('Delhi');
   const [weatherError, setWeatherError] = useState<string | null>(null);
 
-  const quickLinks = [
-    { href: '/disease-diagnosis', label: 'Disease Diagnosis', icon: Sprout },
-    { href: '/market-analysis', label: 'Market Analysis', icon: LineChart },
-    { href: '/schemes', label: 'Scheme Navigator', icon: Handshake },
-    { href: '/learning', label: 'Learning Modules', icon: BookOpen },
-  ]
+  const quickLinks = menuItems.filter(item => item.href !== '/');
 
   useEffect(() => {
     const hour = new Date().getHours();

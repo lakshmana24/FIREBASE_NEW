@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import { Sprout } from 'lucide-react';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-import { SidebarProvider, SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
+import { SidebarProvider } from '@/components/ui/sidebar';
 import { MainSidebar } from '@/components/main-sidebar';
 import { Chatbot } from '@/components/chatbot';
 import { ThemeProvider } from '@/components/theme-provider';
+import { BottomNavBar } from '@/components/bottom-nav-bar';
 
 export const metadata: Metadata = {
   title: 'Kisan - Your Farming Companion',
@@ -38,16 +40,20 @@ export default function RootLayout({
               <MainSidebar />
               <div className="flex flex-col flex-1">
                 <header className="sticky top-0 z-10 flex h-[57px] items-center gap-2 border-b bg-background/80 px-4 backdrop-blur-sm md:hidden">
-                  <SidebarTrigger />
+                  {/* The mobile header is now simplified as nav is in the bottom bar */}
+                  <div className="p-1.5 bg-primary rounded-md">
+                    <Sprout className="w-6 h-6 text-primary-foreground" />
+                  </div>
                   <h1 className="text-xl font-semibold text-foreground">Kisan</h1>
                 </header>
-                <SidebarInset className="p-4 pt-0 md:p-8 md:pt-8">
+                <main className="p-4 md:p-8 pb-20 md:pb-8">
                   {children}
-                </SidebarInset>
+                </main>
               </div>
             </div>
             <Toaster />
             <Chatbot />
+            <BottomNavBar />
           </SidebarProvider>
         </ThemeProvider>
       </body>

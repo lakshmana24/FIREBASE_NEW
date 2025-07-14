@@ -21,19 +21,11 @@ import {
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { ModeToggle } from './mode-toggle';
+import { menuItems } from '@/lib/menu-items';
 
 
 export function MainSidebar() {
   const pathname = usePathname();
-
-  const menuItems = [
-    { href: '/', label: 'Dashboard', icon: LayoutDashboard },
-    { href: '/disease-diagnosis', label: 'Disease Diagnosis', icon: Sprout },
-    { href: '/market-analysis', label: 'Market Analysis', icon: LineChart },
-    { href: '/schemes', label: 'Scheme Navigator', icon: Handshake },
-    { href: '/weather', label: 'Weather Alerts', icon: CloudSun },
-    { href: '/learning', label: 'Learning Modules', icon: BookOpen },
-  ];
 
   const checkActivePath = (path: string) => {
     if (path === '/') return pathname === path;
@@ -41,7 +33,7 @@ export function MainSidebar() {
   }
 
   return (
-    <Sidebar collapsible="icon">
+    <Sidebar collapsible="icon" className="hidden md:flex">
       <SidebarHeader>
         <div className="flex items-center gap-2.5">
           <div className="p-1.5 bg-primary rounded-md">

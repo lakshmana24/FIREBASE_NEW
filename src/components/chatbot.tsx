@@ -70,14 +70,14 @@ export function Chatbot() {
 
   return (
     <>
-      <div className="fixed bottom-6 right-6 z-50">
+      <div className="fixed bottom-6 right-6 z-50 md:bottom-6 md:right-6 mb-16 md:mb-0">
         <Button size="icon" className="rounded-full w-14 h-14 shadow-lg" onClick={() => setIsOpen(!isOpen)}>
           {isOpen ? <X className="h-6 w-6" /> : <MessageSquare className="h-6 w-6" />}
         </Button>
       </div>
       {isOpen && (
-        <div className="fixed bottom-24 right-6 z-50">
-          <Card className="w-[350px] h-[500px] flex flex-col shadow-2xl">
+        <div className="fixed bottom-24 right-6 z-50 w-[calc(100vw-3rem)] max-w-[350px] md:bottom-24 md:right-6 mb-16 md:mb-0">
+          <Card className="h-[500px] flex flex-col shadow-2xl">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg">
                 <Bot /> Kisan Dost
